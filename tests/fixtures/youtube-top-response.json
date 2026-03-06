@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "id": "video123",
+      "snippet": {
+        "title": "Song One",
+        "channelTitle": "Artist One",
+        "publishedAt": "2025-01-12T00:00:00Z",
+        "thumbnails": {
+          "high": {
+            "url": "https://example.com/art-1.jpg"
+          }
+        }
+      }
+    },
+    {
+      "id": "video456",
+      "snippet": {
+        "title": "Song Two",
+        "channelTitle": "Artist Two",
+        "publishedAt": "2024-05-10T00:00:00Z",
+        "thumbnails": {
+          "medium": {
+            "url": "https://example.com/art-2.jpg"
+          }
+        }
+      }
+    }
+  ]
+}
+
