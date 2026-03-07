@@ -16,26 +16,26 @@ export function SectionCard({
   return (
     <section
       className={[
-        "rounded-4xl border border-app-border bg-app-surface p-5 shadow-app backdrop-blur sm:p-6",
+        "rounded-3xl border border-app-border bg-app-surface p-5 shadow-app transition-shadow duration-300 hover:shadow-lg sm:p-7",
         className
       ]
         .filter(Boolean)
         .join(" ")}
     >
       {(title || eyebrow || description) && (
-        <header className="mb-5 space-y-2">
+        <header className="mb-6 space-y-2">
           {eyebrow ? (
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-app-accent">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-app-accent">
               {eyebrow}
             </p>
           ) : null}
           {title ? (
-            <h2 className="font-display text-3xl leading-none text-app-foreground">
+            <h2 className="font-display text-2xl leading-tight text-app-foreground sm:text-3xl">
               {title}
             </h2>
           ) : null}
           {description ? (
-            <p className="max-w-2xl text-sm leading-6 text-app-muted">
+            <p className="max-w-xl text-sm leading-relaxed text-app-muted">
               {description}
             </p>
           ) : null}

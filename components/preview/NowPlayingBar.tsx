@@ -7,22 +7,29 @@ type NowPlayingBarProps = {
 
 export function NowPlayingBar({ item, onStop }: NowPlayingBarProps) {
   return (
-    <div className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 rounded-2xl border border-app-border bg-app-surface-strong/95 px-4 py-3 shadow-app backdrop-blur">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-app-muted">
-            Now playing preview
-          </p>
-          <p className="truncate text-sm font-semibold text-app-foreground">{item.title}</p>
-          <p className="truncate text-xs text-app-muted">{item.artist}</p>
+    <div className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 animate-slide-up rounded-2xl border border-app-border bg-app-surface-elevated/98 px-4 py-3 shadow-xl backdrop-blur-lg sm:bottom-6">
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-app-accent/10">
+            <span className="relative flex h-3 w-3">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-app-accent opacity-75" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-app-accent" />
+            </span>
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-app-foreground">{item.title}</p>
+            <p className="truncate text-xs text-app-muted">{item.artist}</p>
+          </div>
         </div>
         <button
           type="button"
           onClick={onStop}
-          className="shrink-0 rounded-xl bg-app-accent px-3 py-2 text-xs font-semibold text-white"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-app-foreground text-app-surface-strong transition-all duration-200 hover:scale-105 hover:shadow-lg"
           aria-label="Stop now playing preview"
         >
-          Stop
+          <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+          </svg>
         </button>
       </div>
     </div>
