@@ -1,3 +1,5 @@
+"use client";
+
 import { SectionCard } from "@/components/shared/SectionCard";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 

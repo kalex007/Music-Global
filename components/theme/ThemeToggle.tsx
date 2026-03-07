@@ -1,9 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 export function ThemeToggle() {
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const cycleTheme = () => {
     if (theme === "light") {
@@ -20,6 +26,16 @@ export function ThemeToggle() {
     if (theme === "dark") return "Dark";
     return "Light";
   };
+
+  // Render a placeholder with the same dimensions to prevent layout shift
+  if (!mounted) {
+    return (
+      <div className="inline-flex items-center gap-2 rounded-full border border-app-border bg-app-surface-strong px-3 py-2">
+        <span className="h-4 w-4" />
+        <span className="min-w-[3.5rem] text-xs font-semibold text-transparent">Light</span>
+      </div>
+    );
+  }
 
   return (
     <button
